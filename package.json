@@ -1,0 +1,25 @@
+{
+  "name": "traenoria",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "concurrently": "^9.2.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.2",
+    "@tailwindcss/cli": "^4.1.18",
+    "autoprefixer": "^10.4.23",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.18"
+  },
+"scripts": {
+  "dev": "concurrently \"npm run tailwind\" \"eleventy --serve\"",
+  "tailwind": "tailwindcss -i ./src/styles/input.css -o ./src/styles.css --watch",
+  "build": "tailwindcss -i ./src/styles/input.css -o ./dist/styles.css && bunx @11ty/eleventy"
+}
+}
